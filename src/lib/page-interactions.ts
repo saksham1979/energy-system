@@ -85,20 +85,23 @@ export function initPageInteractions() {
   });
 
   const form = document.querySelector<HTMLFormElement>("form.contact-form");
-  const successMessage = form?.querySelector<HTMLElement>(".form-success");
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
-    let valid = true;
-    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]").forEach((input) => {
-      if (!input.value.trim()) {
-        valid = false;
-        input.style.borderColor = "#D93333";
-      }
-    });
-    if (valid && successMessage) {
-      successMessage.style.display = "block";
-      form.reset();
-      window.setTimeout(() => { successMessage.style.display = "none"; }, 5000);
+    if (!form.reportValidity()) return;
+    const value = (id: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(`#${id}`)?.value.trim() ?? "";
+    const message = [
+      "Energy System enquiry",
+      `Name: ${value("cf-name")}`,
+      value("cf-email") && `Email: ${value("cf-email")}`,
+      value("cf-subject") && `Subject: ${value("cf-subject")}`,
+      value("cf-service") && `Service: ${value("cf-service")}`,
+      `Requirements: ${value("cf-msg")}`,
+    ].filter(Boolean).join("\n");
+    window.open(`https://wa.me/919837884078?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    const note = form.querySelector<HTMLElement>(".form-success");
+    if (note) {
+      note.textContent = "Your enquiry is ready in WhatsApp. Send it there to complete your enquiry.";
+      note.style.display = "block";
     }
   }, { signal });
 

@@ -89,6 +89,13 @@ function readPage(documentSource: string, isHome: boolean) {
   const parsed = new DOMParser().parseFromString(documentSource, "text/html");
   parsed.body.querySelectorAll("script").forEach((script) => script.remove());
 
+  if (documentSource === contactDocument) {
+    const button = parsed.body.querySelector(".contact-form button[type=submit]");
+    if (button) button.textContent = "Continue to WhatsApp";
+    const introduction = parsed.body.querySelector(".contact-card > p");
+    if (introduction) introduction.textContent = "Fill in your requirements to prepare an enquiry in WhatsApp.";
+  }
+
   if (isHome) {
     const solutionCards = parsed.body.querySelectorAll(
       ".grid-3 article.card .img-placeholder",
@@ -249,9 +256,10 @@ function HomeProductShowcase() {
 
 export default function App() {
   const pathname = window.location.pathname;
-  const currentPath = pathname.startsWith(baseUrl)
+  const relativePath = pathname.startsWith(baseUrl)
     ? `/${pathname.slice(baseUrl.length)}`
     : pathname;
+  const currentPath = relativePath.replace(/\/$/, "").replace(/^(\/pages\/[^/]+)$/, (path) => path.endsWith(".html") ? path : `${path}.html`) || "/";
   const isHome = currentPath === "/" || currentPath.endsWith("/index.html");
   const documentSource = routeDocuments[currentPath] ?? homeDocument;
   const page = useMemo(
