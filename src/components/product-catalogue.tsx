@@ -12,6 +12,14 @@ export function ProductCatalogue() {
           <div className="catalogue-grid">
             {catalogue.filter((product) => product.category === category).map((product) => (
               <article key={product.name} className="catalogue-card">
+                <img
+                  className="catalogue-image"
+                  src={`${import.meta.env.BASE_URL}catalogue/${product.image}`}
+                  alt={product.name}
+                  loading="lazy"
+                  width={500}
+                  height={350}
+                />
                 <h3>{product.name}</h3>
                 <ul>{product.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
                 <p className="catalogue-price">{product.listedPrice || "Price on enquiry"}</p>
