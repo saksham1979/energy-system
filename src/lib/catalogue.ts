@@ -1,0 +1,51 @@
+export const catalogue = [
+  {
+    name: "Omega Pro Plus RO Water Purifier",
+    category: "Domestic RO",
+    details: ["100 LPH purification capacity", "12 litre storage tank", "RO purification"],
+    listedPrice: "₹4,000 / piece",
+    source: "https://dir.indiamart.com/agra/reverse-osmosis-water-purifiers.html",
+  },
+  {
+    name: "Olix 12 LPH RO Water Purifier",
+    category: "Domestic RO",
+    details: ["12 LPH RO water purifier"],
+    listedPrice: "₹16,000 / piece",
+    source: "https://dir.indiamart.com/agra/reverse-osmosis-water-purifiers.html",
+  },
+  {
+    name: "Commercial Reverse Osmosis System",
+    category: "Commercial RO",
+    details: ["FRP construction", "Floor mounted", "Listed for offices, hotels, hospitals, schools and industrial applications"],
+    listedPrice: "₹1,20,000",
+    source: "https://dir.indiamart.com/agra/commercial-reverse-osmosis-system.html",
+  },
+  {
+    name: "Industrial Reverse Osmosis Plant",
+    category: "Industrial RO",
+    details: ["Capacity as required", "Construction options available on enquiry"],
+    listedPrice: "",
+    source: "https://dir.indiamart.com/agra/industrial-reverse-osmosis-plant.html",
+  },
+  {
+    name: "V Pro Spiral Wound Domestic RO Membrane",
+    category: "Spare Parts",
+    details: ["100 GPD maximum flow", "1812 element size", "Listed salt rejection of 90%"],
+    listedPrice: "₹650 / piece",
+    source: "https://dir.indiamart.com/agra/domestic-ro-membrane.html",
+  },
+  {
+    name: "Vrt 100 GPD Pump",
+    category: "Spare Parts",
+    details: ["100 GPD pump"],
+    listedPrice: "",
+    source: "https://dir.indiamart.com/agra/reverse-osmosis-parts.html",
+  },
+  {
+    name: "Industrial RO Membrane, Brackish Water 4040",
+    category: "Spare Parts",
+    details: ["Brackish water application", "4040 membrane size"],
+    listedPrice: "",
+    source: "https://dir.indiamart.com/agra/reverse-osmosis-parts.html",
+  },
+] as const;

@@ -9,3 +9,4 @@ for (const page of await readdir("legacy-site/pages")) {
     await copyFile("dist/index.html", `dist/pages/${page}`);
   }
 }
+await copyFile("dist/index.html", "dist/pages/catalogue.html");

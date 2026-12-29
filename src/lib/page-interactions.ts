@@ -85,6 +85,9 @@ export function initPageInteractions() {
   });
 
   const form = document.querySelector<HTMLFormElement>("form.contact-form");
+  const requestedProduct = new URLSearchParams(window.location.search).get("product");
+  const subject = form?.querySelector<HTMLInputElement>("#cf-subject");
+  if (requestedProduct && subject && !subject.value) subject.value = requestedProduct;
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;

@@ -11,6 +11,7 @@ import sparePartsDocument from "../legacy-site/pages/spare-parts.html?raw";
 import waterAtmDocument from "../legacy-site/pages/water-atm.html?raw";
 import homeWallpaper from "../assets/bg-homepage.webp";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
+import { ProductCatalogue } from "@/components/product-catalogue";
 import { initPageInteractions } from "@/lib/page-interactions";
 
 const routeDocuments: Record<string, string> = {
@@ -85,9 +86,27 @@ const showcaseImages = uploadedImages.length
 
 const heroMarker = '<div data-react-home-hero="true"></div>';
 
-function readPage(documentSource: string, isHome: boolean) {
+function readPage(documentSource: string, isHome: boolean, isCatalogue = false) {
   const parsed = new DOMParser().parseFromString(documentSource, "text/html");
   parsed.body.querySelectorAll("script").forEach((script) => script.remove());
+
+  if (isCatalogue) {
+    const header = parsed.body.querySelector("header.site-header");
+    const mobileMenu = parsed.body.querySelector(".mobile-menu");
+    const footer = parsed.body.querySelector("footer");
+    const marker = parsed.createElement("div");
+    marker.setAttribute("data-product-catalogue", "true");
+    parsed.body.replaceChildren(...[header, mobileMenu, marker, footer].filter((node): node is Element => Boolean(node)));
+    parsed.title = "Product Catalogue — Energy System";
+  }
+
+  parsed.body.querySelectorAll(".nav-links, .mobile-menu nav").forEach((nav) => {
+    const link = parsed.createElement("a");
+    link.textContent = "Products";
+    link.setAttribute("href", isHome ? "pages/catalogue.html" : "catalogue.html");
+    if (isCatalogue) link.className = "active";
+    nav.append(link);
+  });
 
   if (documentSource === contactDocument) {
     const button = parsed.body.querySelector(".contact-form button[type=submit]");
@@ -260,11 +279,12 @@ export default function App() {
     ? `/${pathname.slice(baseUrl.length)}`
     : pathname;
   const currentPath = relativePath.replace(/\/$/, "").replace(/^(\/pages\/[^/]+)$/, (path) => path.endsWith(".html") ? path : `${path}.html`) || "/";
+  const isCatalogue = currentPath === "/pages/catalogue.html";
   const isHome = currentPath === "/" || currentPath.endsWith("/index.html");
   const documentSource = routeDocuments[currentPath] ?? homeDocument;
   const page = useMemo(
-    () => readPage(documentSource, isHome),
-    [documentSource, isHome],
+    () => readPage(documentSource, isHome, isCatalogue),
+    [documentSource, isHome, isCatalogue],
   );
   const heroPosition = isHome ? page.markup.indexOf(heroMarker) : -1;
 
@@ -272,6 +292,18 @@ export default function App() {
     document.title = page.title || "Energy System — Water Purification";
     return initPageInteractions();
   }, [page]);
+
+  if (isCatalogue) {
+    const marker = '<div data-product-catalogue="true"></div>';
+    const [before, after] = page.markup.split(marker);
+    return (
+      <>
+        <div className="legacy-page" dangerouslySetInnerHTML={{ __html: before }} />
+        <ProductCatalogue />
+        <div className="legacy-page" dangerouslySetInnerHTML={{ __html: after }} />
+      </>
+    );
+  }
 
   if (heroPosition < 0) {
     return <div className="legacy-page" dangerouslySetInnerHTML={{ __html: page.markup }} />;

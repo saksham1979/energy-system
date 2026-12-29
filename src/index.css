@@ -1,6 +1,38 @@
 @import "tailwindcss";
 @import "../css/style.css";
 
+.catalogue-page {
+  padding-top: 64px;
+  padding-bottom: 80px;
+}
+
+.catalogue-page h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 12px 0;
+}
+
+.catalogue-section { margin-top: 42px; }
+.catalogue-section h2 { margin-bottom: 18px; }
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+}
+.catalogue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.catalogue-card h3 { font-size: 1.25rem; }
+.catalogue-card ul { list-style: disc; padding-left: 20px; color: var(--muted); }
+.catalogue-price { font-weight: 700; color: var(--primary); }
+.catalogue-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.catalogue-actions > a:not(.btn) { color: var(--primary); text-decoration: underline; }
+
 @theme {
   --color-background: #ffffff;
   --color-foreground: #16323f;
